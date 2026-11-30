@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: guardrail-proxy
+  namespace: ai-security
+  labels:
+    app: guardrail-proxy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: guardrail-proxy
+  template:
+    metadata:
+      labels:
+        app: guardrail-proxy
+    spec:
+      containers:
+        - name: proxy
+          image: guardrail-proxy:v1.1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          env:
+            - name: OLLAMA_URL
+              value: "http://ollama-service.ai-serving.svc.cluster.local:11434/api/generate"
+            - name: MODEL_NAME
+              value: "qwen2.5:0.5b"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
