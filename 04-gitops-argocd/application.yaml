@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: guardrail-gitops-app
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: 'https://github.com/A-fethi/sovereign-llmops-platform.git'
+    targetRevision: main
+    path: 03-guardrail-proxy/k8s
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: ai-security
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
