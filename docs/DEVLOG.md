@@ -16,3 +16,8 @@
 - **Date :** 28/11/2026
 - **Action :** Installation d'ArgoCD dans le namespace `argocd` et configuration d'une `Application` pointant vers le dépôt GitHub (`03-guardrail-proxy/k8s`) avec `automated.selfHeal: true`.
 - **Troubleshooting :** Résolution de l'erreur `metadata.annotations: Too long` sur le CRD `applicationsets.argoproj.io` via l'utilisation de `kubectl apply --server-side`.
+
+## Phase 05 - Infrastructure & AI Observability (Prometheus + Grafana)
+- **Date :** 28/11/2026
+- **Action :** Déploiement de `kube-prometheus-stack` via Helm dans le namespace `monitoring`, instrumentation du `guardrail-proxy` (`v1.1`) avec `/metrics` (`prometheus-fastapi-instrumentator`), et configuration d'un `ServiceMonitor` pour collecter le trafic (`2xx` vs `4xx` bloqués). Ajout du manifeste de référence `dcgm-gpu-servicemonitor.yaml` pour la supervision GPU NVIDIA en production.
+- **Troubleshooting :** Résolution de la non-détection du `ServiceMonitor` par Prometheus Operator en alignant le sélecteur de labels (`release: monitoring` sur le `ServiceMonitor` et `app: guardrail-proxy` sur le `Service` exposé sur le port nommé `http`).

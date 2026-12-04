@@ -5,13 +5,14 @@ import logging
 import httpx
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
+from prometheus_fastapi_instrumentator import Instrumentator
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("guardrail-proxy")
 
 app = FastAPI(title="Sovereign AI Guardrail Proxy (Loi 09-08)")
 
-from prometheus_fastapi_instrumentator import Instrumentator
+# تفعيل Endpoint /metrics لـ Prometheus
 Instrumentator().instrument(app).expose(app)
 
 OLLAMA_URL = os.getenv(
